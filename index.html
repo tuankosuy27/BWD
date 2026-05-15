@@ -218,7 +218,7 @@
 
     try {
       // 1. Gọi API
-      const res = await fetch('http://api-price-fuel.onrender.com/api/fuel-prices/comeco');
+      const res = await fetch('https://api-price-fuel.onrender.com/api/fuel-prices/comeco');
       if (!res.ok) throw new Error('Network response was not ok');
       const apiResult = await res.json();
 

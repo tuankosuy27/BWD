@@ -1,5 +1,5 @@
 // Gọi API lấy dữ liệu
-fetch('http://api-price-fuel.onrender.com/api/fuel-prices/comeco')
+fetch('https://api-price-fuel.onrender.com/api/fuel-prices/comeco')
     .then(res => res.json())
     .then(apiResult => {
         
