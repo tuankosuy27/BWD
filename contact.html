@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Liên Hệ – FuelDN</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+  <link href="css/styles.css" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="fn-nav">
+  <div class="container-fluid px-4 d-flex align-items-center justify-content-between">
+    <a class="fn-logo" href="index.html">Fuel<span>DN</span></a>
+    <div class="fn-nav-links d-none d-md-flex">
+      <a class="nav-btn" href="index.html">Trang Chủ</a>
+      <a class="nav-btn" href="prices.html">Giá Xăng</a>
+      <a class="nav-btn" href="explore.html">Khám Phá</a>
+      <a class="nav-btn" href="news.html">Tin Tức</a>
+      <a class="nav-btn" href="stations.html">Vị Trí</a>
+      <a class="nav-btn active" href="contact.html">Liên Hệ</a>
+    </div>
+    <a class="btn-fuel d-none d-md-inline-flex" href="login.html"><i class="bi bi-person-fill"></i> Đăng Nhập</a>
+    <button class="d-md-none btn p-0 border-0" style="color:var(--fuel-gold);font-size:1.5rem" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu"><i class="bi bi-list"></i></button>
+  </div>
+</nav>
+
+<!-- mobile offcanvas -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="mobileMenu" style="background:var(--fuel-dark);border-left:1px solid var(--fuel-border)">
+  <div class="offcanvas-header" style="border-bottom:1px solid var(--fuel-border)">
+    <span class="fn-logo">Fuel<span>DN</span></span>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body d-flex flex-column gap-2 pt-4">
+    <a class="nav-btn text-start w-100" href="index.html">Trang Chủ</a>
+    <a class="nav-btn text-start w-100" href="prices.html">Giá Xăng</a>
+    <a class="nav-btn text-start w-100" href="explore.html">Khám Phá</a>
+    <a class="nav-btn text-start w-100" href="news.html">Tin Tức</a>
+    <a class="nav-btn text-start w-100" href="stations.html">Vị Trí</a>
+    <a class="nav-btn text-start w-100" href="contact.html">Liên Hệ</a>
+    <a class="btn-fuel mt-4" href="login.html"><i class="bi bi-person-fill"></i> Đăng Nhập</a>
+  </div>
+</div>
+
+<!-- PAGE HERO -->
+<div class="contact-hero" style="padding:120px 0 60px">
+  <div class="container">
+    <div class="section-label">Chúng Tôi Lắng Nghe</div>
+    <h1 class="section-title">LIÊN HỆ<br><span style="color:var(--fuel-gold)">VỚI FUELDN</span></h1>
+    <p class="section-sub mt-3">Có câu hỏi về giá xăng? Muốn hợp tác hoặc báo cáo sai sót dữ liệu? Đội ngũ FuelDN luôn sẵn sàng hỗ trợ bạn trong 24 giờ.</p>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container pb-5">
+  <div class="row g-5">
+    <!-- Form -->
+    <div class="col-lg-7">
+      <div class="fn-card">
+        <h3 style="font-size:1.15rem;font-weight:700;color:var(--fuel-white);margin-bottom:28px">Gửi Tin Nhắn</h3>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="fn-label">Họ & Tên</label>
+            <input type="text" class="fn-input" placeholder="Nguyễn Văn A"/>
+          </div>
+          <div class="col-md-6">
+            <label class="fn-label">Email</label>
+            <input type="email" class="fn-input" placeholder="ban@email.com"/>
+          </div>
+          <div class="col-12">
+            <label class="fn-label">Số Điện Thoại</label>
+            <input type="tel" class="fn-input" placeholder="+84 90 xxx xxxx"/>
+          </div>
+          <div class="col-12">
+            <label class="fn-label">Chủ Đề</label>
+            <select class="fn-input">
+              <option>Báo cáo sai sót giá xăng</option>
+              <option>Thêm cây xăng mới</option>
+              <option>Hợp tác truyền thông</option>
+              <option>Góp ý sản phẩm</option>
+              <option>Khác</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="fn-label">Nội Dung</label>
+            <textarea class="fn-input" placeholder="Mô tả chi tiết vấn đề hoặc câu hỏi của bạn..."></textarea>
+          </div>
+          <div class="col-12 mt-2">
+            <button class="btn-fuel" style="width:100%;justify-content:center;padding:14px"><i class="bi bi-send-fill me-2"></i>Gửi Tin Nhắn</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Info -->
+    <div class="col-lg-5">
+      <div class="d-flex flex-column gap-4">
+        <div class="fn-card">
+          <div class="feature-icon" style="margin-bottom:14px"><i class="bi bi-envelope-fill"></i></div>
+          <div style="font-size:.82rem;color:var(--fuel-muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px">Email</div>
+          <div style="font-size:.95rem;color:var(--fuel-white)">hello@fuelDN.vn</div>
+        </div>
+        <div class="fn-card">
+          <div class="feature-icon" style="margin-bottom:14px"><i class="bi bi-telephone-fill"></i></div>
+          <div style="font-size:.82rem;color:var(--fuel-muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px">Hotline</div>
+          <div style="font-size:.95rem;color:var(--fuel-white)">0236 3XX XXXX</div>
+          <div style="font-size:.82rem;color:var(--fuel-muted);margin-top:4px">Thứ 2 – Thứ 6: 08:00 – 17:30</div>
+        </div>
+        <div class="fn-card">
+          <div class="feature-icon" style="margin-bottom:14px"><i class="bi bi-geo-alt-fill"></i></div>
+          <div style="font-size:.82rem;color:var(--fuel-muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px">Địa Chỉ</div>
+          <div style="font-size:.95rem;color:var(--fuel-white)">Tầng 8, Tòa nhà Indochina Riverside</div>
+          <div style="font-size:.88rem;color:var(--fuel-muted);margin-top:4px">74 Bạch Đằng, Hải Châu, Đà Nẵng</div>
+        </div>
+        <div class="fn-card" style="background:rgba(240,180,41,.06);border-color:rgba(240,180,41,.2)">
+          <div style="font-size:.82rem;color:var(--fuel-gold);font-weight:600;margin-bottom:8px"><i class="bi bi-clock-fill me-2"></i>Thời gian phản hồi</div>
+          <div style="font-size:.88rem;color:var(--fuel-muted);line-height:1.65">Chúng tôi phản hồi trong vòng <strong style="color:var(--fuel-white)">4 giờ làm việc</strong> với mọi yêu cầu. Báo lỗi giá xăng sẽ được xử lý trong vòng <strong style="color:var(--fuel-white)">1 giờ</strong>.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer inline -->
+<div style="text-align:center;padding:32px 0;border-top:1px solid var(--fuel-border);color:var(--fuel-muted);font-size:.82rem">
+  © 2026 FuelDN · Được xây dựng với ♥ tại Đà Nẵng
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

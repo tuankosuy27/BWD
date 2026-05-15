@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vị Trí Cây Xăng – FuelDN</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+  <link href="css/styles.css" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="fn-nav">
+  <div class="container-fluid px-4 d-flex align-items-center justify-content-between">
+    <a class="fn-logo" href="index.html">Fuel<span>DN</span></a>
+    <div class="fn-nav-links d-none d-md-flex">
+      <a class="nav-btn" href="index.html">Trang Chủ</a>
+      <a class="nav-btn" href="prices.html">Giá Xăng</a>
+      <a class="nav-btn" href="explore.html">Khám Phá</a>
+      <a class="nav-btn" href="news.html">Tin Tức</a>
+      <a class="nav-btn active" href="stations.html">Vị Trí</a>
+      <a class="nav-btn" href="contact.html">Liên Hệ</a>
+    </div>
+    <a class="btn-fuel d-none d-md-inline-flex" href="login.html"><i class="bi bi-person-fill"></i> Đăng Nhập</a>
+    <button class="d-md-none btn p-0 border-0" style="color:var(--fuel-gold);font-size:1.5rem" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu"><i class="bi bi-list"></i></button>
+  </div>
+</nav>
+
+<!-- mobile offcanvas -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="mobileMenu" style="background:var(--fuel-dark);border-left:1px solid var(--fuel-border)">
+  <div class="offcanvas-header" style="border-bottom:1px solid var(--fuel-border)">
+    <span class="fn-logo">Fuel<span>DN</span></span>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body d-flex flex-column gap-2 pt-4">
+    <a class="nav-btn text-start w-100" href="index.html">Trang Chủ</a>
+    <a class="nav-btn text-start w-100" href="prices.html">Giá Xăng</a>
+    <a class="nav-btn text-start w-100" href="explore.html">Khám Phá</a>
+    <a class="nav-btn text-start w-100" href="news.html">Tin Tức</a>
+    <a class="nav-btn text-start w-100" href="stations.html">Vị Trí</a>
+    <a class="nav-btn text-start w-100" href="contact.html">Liên Hệ</a>
+    <a class="btn-fuel mt-4" href="login.html"><i class="bi bi-person-fill"></i> Đăng Nhập</a>
+  </div>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="container">
+    <div class="section-label">Toàn Địa Bàn Đà Nẵng</div>
+    <h1 class="section-title">TÌM CÂY XĂNG<br><span style="color:var(--fuel-gold)">GẦN BẠN NHẤT</span></h1>
+    <p class="section-sub mt-3">120+ cây xăng được cập nhật giờ hoạt động và giá thực tế. Tìm ngay cây xăng phù hợp trước khi lên đường.</p>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container pb-5">
+  <!-- Search bar -->
+  <div class="fn-card mb-4 py-3">
+    <div class="row g-3 align-items-center">
+      <div class="col-md-5">
+        <div class="position-relative">
+          <i class="bi bi-search position-absolute" style="top:50%;left:14px;transform:translateY(-50%);color:var(--fuel-muted)"></i>
+          <input type="text" class="fn-input" placeholder="Tìm theo tên đường hoặc quận..." style="padding-left:40px"/>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <select class="fn-input">
+          <option>Tất cả thương hiệu</option>
+          <option>Petrolimex</option>
+          <option>PVOil</option>
+          <option>Saigon Petro</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <select class="fn-input">
+          <option>Tất cả quận</option>
+          <option>Hải Châu</option>
+          <option>Thanh Khê</option>
+          <option>Sơn Trà</option>
+          <option>Ngũ Hành Sơn</option>
+          <option>Liên Chiểu</option>
+          <option>Cẩm Lệ</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <button class="btn-fuel w-100"><i class="bi bi-geo-alt-fill"></i> Gần Tôi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Map + List -->
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="map-placeholder">
+        <i class="bi bi-map-fill"></i>
+        <div style="text-align:center">
+          <div style="font-size:1rem;font-weight:600;color:var(--fuel-text);margin-bottom:6px">Bản Đồ Tương Tác</div>
+          <div style="font-size:.85rem">Google Maps API sẽ được tích hợp tại đây<br>Hiển thị 120+ cây xăng theo vị trí thực</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div style="max-height:400px;overflow-y:auto;display:flex;flex-direction:column;gap:12px">
+        <!-- Station 1 -->
+        <div class="fn-card station-card" style="padding:18px;cursor:pointer">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <div class="station-name">Petrolimex – 17 Trần Phú</div>
+              <div class="station-addr"><i class="bi bi-geo-alt me-1"></i>Q. Hải Châu · 0.3 km</div>
+              <div class="mt-2" style="font-size:.8rem;color:var(--fuel-muted)">RON 95: <span style="color:var(--fuel-gold);font-weight:600">21.310đ</span></div>
+            </div>
+            <span class="station-status open">Đang Mở</span>
+          </div>
+        </div>
+        <!-- Station 2 -->
+        <div class="fn-card station-card" style="padding:18px;cursor:pointer">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <div class="station-name">PVOil – Nguyễn Văn Linh</div>
+              <div class="station-addr"><i class="bi bi-geo-alt me-1"></i>Q. Thanh Khê · 1.1 km</div>
+              <div class="mt-2" style="font-size:.8rem;color:var(--fuel-muted)">RON 95: <span style="color:var(--fuel-gold);font-weight:600">21.310đ</span></div>
+            </div>
+            <span class="station-status open">Đang Mở</span>
+          </div>
+        </div>
+        <!-- Station 3 -->
+        <div class="fn-card station-card" style="padding:18px;cursor:pointer">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <div class="station-name">Petrolimex – Điện Biên Phủ</div>
+              <div class="station-addr"><i class="bi bi-geo-alt me-1"></i>Q. Sơn Trà · 2.4 km</div>
+              <div class="mt-2" style="font-size:.8rem;color:var(--fuel-muted)">RON 95: <span style="color:var(--fuel-gold);font-weight:600">21.310đ</span></div>
+            </div>
+            <span class="station-status open">Đang Mở</span>
+          </div>
+        </div>
+        <!-- Station 4 -->
+        <div class="fn-card station-card" style="padding:18px;cursor:pointer">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <div class="station-name">Saigon Petro – Lê Đình Lý</div>
+              <div class="station-addr"><i class="bi bi-geo-alt me-1"></i>Q. Hải Châu · 2.9 km</div>
+              <div class="mt-2" style="font-size:.8rem;color:var(--fuel-muted)">RON 95: <span style="color:var(--fuel-gold);font-weight:600">21.500đ</span></div>
+            </div>
+            <span class="station-status closed">Đã Đóng</span>
+          </div>
+        </div>
+        <!-- Station 5 -->
+        <div class="fn-card station-card" style="padding:18px;cursor:pointer">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <div class="station-name">PVOil – Hoàng Diệu</div>
+              <div class="station-addr"><i class="bi bi-geo-alt me-1"></i>Q. Hải Châu · 3.2 km</div>
+              <div class="mt-2" style="font-size:.8rem;color:var(--fuel-muted)">RON 95: <span style="color:var(--fuel-gold);font-weight:600">21.310đ</span></div>
+            </div>
+            <span class="station-status open">Đang Mở</span>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-3">
+        <button class="btn-fuel-ghost" style="width:100%;padding:10px"><i class="bi bi-list-ul"></i> Xem Tất Cả 120+ Cây Xăng</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer inline -->
+<div style="text-align:center;padding:32px 0;border-top:1px solid var(--fuel-border);color:var(--fuel-muted);font-size:.82rem">
+  © 2026 FuelDN · <a href="contact.html" style="color:var(--fuel-gold);text-decoration:none">Liên Hệ</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

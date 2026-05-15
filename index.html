@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FuelDN – Giá Xăng Đà Nẵng Siêu Tốc</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+  <link href="css/styles.css" rel="stylesheet"/>
+</head>
+<body>
+
+<nav class="fn-nav">
+  <div class="container-fluid px-4 d-flex align-items-center justify-content-between">
+    <a class="fn-logo" href="index.html">Fuel<span>DN</span></a>
+    <div class="fn-nav-links d-none d-md-flex">
+      <a class="nav-btn active" href="index.html">Trang Chủ</a>
+      <a class="nav-btn" href="prices.html">Giá Xăng</a>
+      <a class="nav-btn" href="explore.html">Khám Phá</a>
+      <a class="nav-btn" href="news.html">Tin Tức</a>
+      <a class="nav-btn" href="stations.html">Vị Trí</a>
+      <a class="nav-btn" href="contact.html">Liên Hệ</a>
+    </div>
+    <a class="btn-fuel d-none d-md-inline-flex" href="login.html"><i class="bi bi-person-fill"></i> Đăng Nhập</a>
+    <button class="d-md-none btn p-0 border-0" style="color:var(--fuel-gold);font-size:1.5rem" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu"><i class="bi bi-list"></i></button>
+  </div>
+</nav>
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="mobileMenu" style="background:var(--fuel-dark);border-left:1px solid var(--fuel-border)">
+  <div class="offcanvas-header" style="border-bottom:1px solid var(--fuel-border)">
+    <span class="fn-logo">Fuel<span>DN</span></span>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body d-flex flex-column gap-2 pt-4">
+    <a class="nav-btn text-start w-100" href="index.html">Trang Chủ</a>
+    <a class="nav-btn text-start w-100" href="prices.html">Giá Xăng</a>
+    <a class="nav-btn text-start w-100" href="explore.html">Khám Phá</a>
+    <a class="nav-btn text-start w-100" href="news.html">Tin Tức</a>
+    <a class="nav-btn text-start w-100" href="stations.html">Vị Trí</a>
+    <a class="nav-btn text-start w-100" href="contact.html">Liên Hệ</a>
+    <a class="btn-fuel mt-4" href="login.html"><i class="bi bi-person-fill"></i> Đăng Nhập</a>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="container position-relative z-1 py-5">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          <span id="apiStatus" class="api-status loading">
+            <i class="bi bi-arrow-repeat"></i> Đang tải API...
+          </span>
+        </div>
+        <h1 class="hero-title">
+          GIÁ <span class="accent">XĂNG</span><br>
+          ĐÀ NẴNG<br>
+          <span class="line2">SIÊU TỐC · CHÍNH XÁC</span>
+        </h1>
+        <p class="hero-sub">
+          Nắm bắt giá xăng dầu tại Đà Nẵng theo thời gian thực. FuelDN – nền tảng tra cứu nhiên liệu thông minh, giúp bạn tiết kiệm tối đa mỗi lần đổ xăng.
+        </p>
+        <div class="d-flex gap-3 mt-4 flex-wrap">
+          <a class="btn-fuel" href="prices.html"><i class="bi bi-lightning-charge-fill"></i> Xem Giá Ngay</a>
+          <a class="btn-fuel-ghost" href="stations.html"><i class="bi bi-geo-alt"></i> Tìm Cây Xăng</a>
+        </div>
+      </div>
+      <div class="col-lg-5 offset-lg-1">
+        <div class="live-ticker">
+          <div class="ticker-label">&#9679; Giá xăng hôm nay – <span id="lastUpdateTime">Đang tải...</span></div>
+          
+          <div id="ticker-container">
+            <div class="ticker-row" style="justify-content: center; padding: 20px 0;">
+              <span style="color:var(--fuel-muted);font-size:0.9rem;">Đang kết nối máy chủ...</span>
+            </div>
+          </div>
+          
+          <div class="mt-3 text-end">
+            <small style="font-size:.72rem;color:var(--fuel-muted)">
+              Nguồn: <span id="dataSource">--</span>
+            </small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-strip">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-6 col-md-3"><div class="stat-item"><div class="stat-num">120+</div><div class="stat-lbl">Cây xăng Đà Nẵng</div></div></div>
+      <div class="col-6 col-md-3"><div class="stat-item"><div class="stat-num">4</div><div class="stat-lbl">Loại nhiên liệu</div></div></div>
+      <div class="col-6 col-md-3"><div class="stat-item"><div class="stat-num">24/7</div><div class="stat-lbl">Cập nhật liên tục</div></div></div>
+      <div class="col-6 col-md-3"><div class="stat-item"><div class="stat-num">50K+</div><div class="stat-lbl">Người dùng tin tưởng</div></div></div>
+    </div>
+  </div>
+</div>
+
+<section class="py-5 py-md-6" style="padding-top:80px!important;padding-bottom:80px!important">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="section-label">Tại Sao Chọn FuelDN</div>
+      <h2 class="section-title">THÔNG MINH HƠN. <br>TIẾT KIỆM HƠN.</h2>
+      <p class="section-sub mx-auto mt-3">Không cần lái xe khắp nơi tìm giá tốt nhất. FuelDN làm điều đó cho bạn – nhanh chóng, chính xác, miễn phí.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="fn-card h-100">
+          <div class="feature-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+          <div class="feature-title">Cập Nhật Siêu Tốc</div>
+          <div class="feature-desc">Giá xăng được đồng bộ theo từng kỳ điều chỉnh chính thức của Bộ Công Thương. Bạn luôn có số liệu mới nhất trước khi ra khỏi nhà.</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="fn-card h-100">
+          <div class="feature-icon"><i class="bi bi-geo-alt-fill"></i></div>
+          <div class="feature-title">Bản Đồ Thông Minh</div>
+          <div class="feature-desc">Tìm cây xăng gần nhất chỉ trong 1 chạm. Lọc theo loại nhiên liệu, thương hiệu, giờ hoạt động – tất cả hiện ngay trên bản đồ.</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="fn-card h-100">
+          <div class="feature-icon"><i class="bi bi-graph-up-arrow"></i></div>
+          <div class="feature-title">Biểu Đồ Xu Hướng</div>
+          <div class="feature-desc">Theo dõi lịch sử giá 3–12 tháng. Dự đoán xu hướng giúp bạn lên kế hoạch đổ xăng đúng thời điểm, tối ưu chi phí hàng tháng.</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="fn-card h-100">
+          <div class="feature-icon"><i class="bi bi-bell-fill"></i></div>
+          <div class="feature-title">Thông Báo Tức Thì</div>
+          <div class="feature-desc">Đặt ngưỡng giá mong muốn và nhận thông báo push ngay khi giá đạt đến mức đó. Không bỏ lỡ cơ hội đổ xăng giá rẻ.</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="fn-card h-100">
+          <div class="feature-icon"><i class="bi bi-newspaper"></i></div>
+          <div class="feature-title">Tin Tức Nhiên Liệu</div>
+          <div class="feature-desc">Tổng hợp tin tức thị trường dầu khí trong nước và quốc tế. Hiểu rõ nguyên nhân tăng giảm để chủ động hơn trong chi tiêu.</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="fn-card h-100">
+          <div class="feature-icon"><i class="bi bi-shield-check-fill"></i></div>
+          <div class="feature-title">Dữ Liệu Đáng Tin</div>
+          <div class="feature-desc">Nguồn dữ liệu chính thống từ Bộ Công Thương. Cam kết minh bạch, không quảng cáo ẩn.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding:60px 0;background:var(--fuel-panel);border-top:1px solid var(--fuel-border);border-bottom:1px solid var(--fuel-border)">
+  <div class="container text-center">
+    <div class="section-label">Miễn Phí · Không Cần Cài Đặt</div>
+    <h2 class="section-title mb-3">SẴN SÀNG TIẾT KIỆM<br><span style="color:var(--fuel-gold)">CHI PHÍ XĂNG?</span></h2>
+    <p class="section-sub mx-auto mb-4">Hàng nghìn tài xế Đà Nẵng đã tiết kiệm trung bình 150.000đ/tháng nhờ tra cứu giá đúng lúc.</p>
+    <div class="d-flex gap-3 justify-content-center flex-wrap">
+      <a class="btn-fuel" href="prices.html"><i class="bi bi-fire"></i> Kiểm Tra Giá Ngay</a>
+      <a class="btn-fuel-ghost" href="login.html"><i class="bi bi-person-plus"></i> Tạo Tài Khoản</a>
+    </div>
+  </div>
+</section>
+
+<footer class="fn-footer">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-logo">Fuel<span>DN</span></div>
+        <p style="font-size:.88rem;color:var(--fuel-muted);margin-top:14px;line-height:1.7">Nền tảng tra cứu giá xăng dầu số 1 tại Đà Nẵng. Cập nhật nhanh chóng, chính xác, miễn phí.</p>
+        <div class="d-flex gap-3 mt-3">
+          <a href="#" style="color:var(--fuel-muted);font-size:1.2rem;transition:color .2s"><i class="bi bi-facebook"></i></a>
+          <a href="#" style="color:var(--fuel-muted);font-size:1.2rem;transition:color .2s"><i class="bi bi-youtube"></i></a>
+          <a href="#" style="color:var(--fuel-muted);font-size:1.2rem;transition:color .2s"><i class="bi bi-tiktok"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-title">Khám Phá</div>
+        <a class="footer-link" href="prices.html">Giá Xăng</a>
+        <a class="footer-link" href="explore.html">Khám Phá</a>
+        <a class="footer-link" href="news.html">Tin Tức</a>
+        <a class="footer-link" href="stations.html">Vị Trí</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-title">Công Ty</div>
+        <a class="footer-link" href="#">Về FuelDN</a>
+        <a class="footer-link" href="contact.html">Liên Hệ</a>
+        <a class="footer-link" href="#">Chính Sách</a>
+        <a class="footer-link" href="#">Điều Khoản</a>
+      </div>
+      <div class="col-lg-4">
+        <div class="footer-title">Nhận Thông Báo Giá</div>
+        <p style="font-size:.85rem;color:var(--fuel-muted);margin-bottom:14px">Đăng ký nhận thông báo khi giá xăng thay đổi.</p>
+        <div class="d-flex gap-2">
+          <input type="email" class="fn-input" placeholder="Email của bạn" style="border-radius:8px"/>
+          <button class="btn-fuel" style="white-space:nowrap;padding:12px 18px"><i class="bi bi-send-fill"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-copy d-flex justify-content-between flex-wrap gap-2">
+      <span>© 2026 FuelDN. Bảo lưu mọi quyền.</span>
+      <span>Được xây dựng với ♥ tại Đà Nẵng</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+<script>
+  async function fetchHomePrices() {
+    const statusEl = document.getElementById('apiStatus');
+    const tickerContainer = document.getElementById('ticker-container');
+
+    try {
+      // 1. Gọi API
+      const res = await fetch('http://localhost:3000/api/fuel-prices/comeco');
+      if (!res.ok) throw new Error('Network response was not ok');
+      const apiResult = await res.json();
+
+      // 2. Cập nhật trạng thái kết nối & Nguồn dữ liệu
+      document.getElementById('lastUpdateTime').textContent = apiResult.meta.priceDateDisplay;
+      document.getElementById('dataSource').textContent = apiResult.meta.source;
+      
+      if (statusEl) {
+        statusEl.className = 'api-status success';
+        statusEl.innerHTML = '<i class="bi bi-check-circle"></i> Đã cập nhật';
+      }
+
+      // 3. Lấy 4 loại nhiên liệu đầu tiên từ API để hiển thị (dùng lệnh slice)
+      const danhSach4Loai = apiResult.data.slice(0, 4);
+      let html = '';
+
+      danhSach4Loai.forEach(item => {
+        // Định dạng giá tiền có dấu chấm (vd: 24.070)
+        const giaDaFormat = item.price.toLocaleString('vi-VN');
+        
+        // Render mã HTML cho từng hàng
+        html += `
+          <div class="ticker-row">
+            <span class="ticker-type" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 50%;">${item.name}</span>
+            <span class="ticker-price ticker-price-item">${giaDaFormat}đ</span>
+            <span class="ticker-badge price-change-badge badge-flat"><i class="bi bi-dash"></i> --</span>
+          </div>
+        `;
+      });
+
+      // 4. Nhét mã HTML vừa tạo vào khung
+      tickerContainer.innerHTML = html;
+
+    } catch (error) {
+      console.error('Lỗi khi tải API:', error);
+      
+      if (statusEl) {
+        statusEl.className = 'api-status error';
+        statusEl.innerHTML = '<i class="bi bi-exclamation-circle"></i> Lỗi kết nối';
+      }
+      
+      tickerContainer.innerHTML = `
+        <div class="ticker-row" style="justify-content: center;">
+          <span style="color:var(--fuel-red);font-size:0.9rem;">Lỗi kết nối máy chủ Localhost:3000</span>
+        </div>
+      `;
+    }
+  }
+
+  // Chạy script ngay khi trang web vừa load xong
+  document.addEventListener('DOMContentLoaded', fetchHomePrices);
+  
+  // Tự động làm mới dữ liệu sau mỗi 5 phút (300.000 milliseconds)
+  setInterval(fetchHomePrices, 300000);
+</script>
+
+</body>
+</html>

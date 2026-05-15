@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Khám Phá – FuelDN</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+  <link href="css/styles.css" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="fn-nav">
+  <div class="container-fluid px-4 d-flex align-items-center justify-content-between">
+    <a class="fn-logo" href="index.html">Fuel<span>DN</span></a>
+    <div class="fn-nav-links d-none d-md-flex">
+      <a class="nav-btn" href="index.html">Trang Chủ</a>
+      <a class="nav-btn" href="prices.html">Giá Xăng</a>
+      <a class="nav-btn active" href="explore.html">Khám Phá</a>
+      <a class="nav-btn" href="news.html">Tin Tức</a>
+      <a class="nav-btn" href="stations.html">Vị Trí</a>
+      <a class="nav-btn" href="contact.html">Liên Hệ</a>
+    </div>
+    <a class="btn-fuel d-none d-md-inline-flex" href="login.html"><i class="bi bi-person-fill"></i> Đăng Nhập</a>
+    <button class="d-md-none btn p-0 border-0" style="color:var(--fuel-gold);font-size:1.5rem" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu"><i class="bi bi-list"></i></button>
+  </div>
+</nav>
+
+<!-- mobile offcanvas -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="mobileMenu" style="background:var(--fuel-dark);border-left:1px solid var(--fuel-border)">
+  <div class="offcanvas-header" style="border-bottom:1px solid var(--fuel-border)">
+    <span class="fn-logo">Fuel<span>DN</span></span>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body d-flex flex-column gap-2 pt-4">
+    <a class="nav-btn text-start w-100" href="index.html">Trang Chủ</a>
+    <a class="nav-btn text-start w-100" href="prices.html">Giá Xăng</a>
+    <a class="nav-btn text-start w-100" href="explore.html">Khám Phá</a>
+    <a class="nav-btn text-start w-100" href="news.html">Tin Tức</a>
+    <a class="nav-btn text-start w-100" href="stations.html">Vị Trí</a>
+    <a class="nav-btn text-start w-100" href="contact.html">Liên Hệ</a>
+    <a class="btn-fuel mt-4" href="login.html"><i class="bi bi-person-fill"></i> Đăng Nhập</a>
+  </div>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="container">
+    <div class="section-label">Thế Giới Nhiên Liệu</div>
+    <h1 class="section-title">KHÁM PHÁ<br><span style="color:var(--fuel-gold)">CÙNG FUELDN</span></h1>
+    <p class="section-sub mt-3">Tìm hiểu sâu hơn về các loại nhiên liệu, mẹo lái xe tiết kiệm xăng và hành trình hướng đến năng lượng sạch tại Đà Nẵng.</p>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container pb-5">
+  <div class="row g-4">
+    <!-- Card 1 -->
+    <div class="col-md-6 col-lg-4">
+      <div class="explore-card">
+        <div class="explore-thumb"><i class="bi bi-fuel-pump-fill"></i></div>
+        <div class="explore-body">
+          <div class="news-cat">Kiến Thức</div>
+          <div class="news-headline">RON 92, RON 95, E5 – Bạn đang đổ đúng loại xăng?</div>
+          <p style="font-size:.85rem;color:var(--fuel-muted);line-height:1.65;margin-top:8px">Chỉ số RON ảnh hưởng trực tiếp đến hiệu suất động cơ. Tìm hiểu ngay để không lãng phí tiền.</p>
+          <button class="btn-fuel-ghost mt-3" style="padding:8px 18px;font-size:.82rem">Đọc Thêm <i class="bi bi-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+    <!-- Card 2 -->
+    <div class="col-md-6 col-lg-4">
+      <div class="explore-card">
+        <div class="explore-thumb"><i class="bi bi-speedometer2"></i></div>
+        <div class="explore-body">
+          <div class="news-cat">Mẹo Vặt</div>
+          <div class="news-headline">10 Thói Quen Lái Xe Giúp Giảm 20% Tiêu Hao Xăng</div>
+          <p style="font-size:.85rem;color:var(--fuel-muted);line-height:1.65;margin-top:8px">Từ áp suất lốp đến cách xuống số – những điều nhỏ tạo ra khoản tiết kiệm lớn mỗi tháng.</p>
+          <button class="btn-fuel-ghost mt-3" style="padding:8px 18px;font-size:.82rem">Đọc Thêm <i class="bi bi-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+    <!-- Card 3 -->
+    <div class="col-md-6 col-lg-4">
+      <div class="explore-card">
+        <div class="explore-thumb"><i class="bi bi-ev-station-fill"></i></div>
+        <div class="explore-body">
+          <div class="news-cat">Xu Hướng</div>
+          <div class="news-headline">Xe Điện Đà Nẵng: Trạm Sạc Và Hành Trình Chuyển Đổi</div>
+          <p style="font-size:.85rem;color:var(--fuel-muted);line-height:1.65;margin-top:8px">Đà Nẵng đang dẫn đầu cả nước về hạ tầng xe điện. Bản đồ trạm sạc cập nhật nhất.</p>
+          <button class="btn-fuel-ghost mt-3" style="padding:8px 18px;font-size:.82rem">Đọc Thêm <i class="bi bi-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+    <!-- Card 4 -->
+    <div class="col-md-6 col-lg-4">
+      <div class="explore-card">
+        <div class="explore-thumb"><i class="bi bi-calculator-fill"></i></div>
+        <div class="explore-body">
+          <div class="news-cat">Công Cụ</div>
+          <div class="news-headline">Máy Tính Chi Phí Xăng: Bạn Tốn Bao Nhiêu Mỗi Tháng?</div>
+          <p style="font-size:.85rem;color:var(--fuel-muted);line-height:1.65;margin-top:8px">Nhập km/ngày và mức tiêu hao, FuelDN sẽ tính toán chi phí nhiên liệu thực tế cho bạn.</p>
+          <button class="btn-fuel-ghost mt-3" style="padding:8px 18px;font-size:.82rem">Dùng Ngay <i class="bi bi-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+    <!-- Card 5 -->
+    <div class="col-md-6 col-lg-4">
+      <div class="explore-card">
+        <div class="explore-thumb"><i class="bi bi-globe-asia-australia"></i></div>
+        <div class="explore-body">
+          <div class="news-cat">Thị Trường</div>
+          <div class="news-headline">Giá Dầu Thế Giới Ảnh Hưởng Thế Nào Đến Ví Tiền Bạn?</div>
+          <p style="font-size:.85rem;color:var(--fuel-muted);line-height:1.65;margin-top:8px">Giải thích dễ hiểu về mối liên hệ giữa giá Brent Crude và giá xăng trong nước.</p>
+          <button class="btn-fuel-ghost mt-3" style="padding:8px 18px;font-size:.82rem">Đọc Thêm <i class="bi bi-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+    <!-- Card 6 -->
+    <div class="col-md-6 col-lg-4">
+      <div class="explore-card">
+        <div class="explore-thumb"><i class="bi bi-shield-fill-check"></i></div>
+        <div class="explore-body">
+          <div class="news-cat">An Toàn</div>
+          <div class="news-headline">Những Sai Lầm Khi Đổ Xăng Bạn Cần Tránh Ngay</div>
+          <p style="font-size:.85rem;color:var(--fuel-muted);line-height:1.65;margin-top:8px">Đổ sai loại xăng, không tắt máy, dùng điện thoại – những thói quen nguy hiểm ít ai biết.</p>
+          <button class="btn-fuel-ghost mt-3" style="padding:8px 18px;font-size:.82rem">Đọc Thêm <i class="bi bi-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Topic tags -->
+  <div class="mt-5">
+    <div class="section-label mb-3">Chủ Đề Nổi Bật</div>
+    <div class="d-flex flex-wrap gap-2">
+      <span style="background:rgba(240,180,41,.1);border:1px solid rgba(240,180,41,.2);color:var(--fuel-gold);padding:6px 14px;border-radius:99px;font-size:.82rem">#GiáXăng</span>
+      <span style="background:var(--fuel-panel);border:1px solid var(--fuel-border);color:var(--fuel-muted);padding:6px 14px;border-radius:99px;font-size:.82rem">#XeĐiện</span>
+      <span style="background:var(--fuel-panel);border:1px solid var(--fuel-border);color:var(--fuel-muted);padding:6px 14px;border-radius:99px;font-size:.82rem">#NăngLượngSạch</span>
+      <span style="background:var(--fuel-panel);border:1px solid var(--fuel-border);color:var(--fuel-muted);padding:6px 14px;border-radius:99px;font-size:.82rem">#TiếtKiệmXăng</span>
+      <span style="background:var(--fuel-panel);border:1px solid var(--fuel-border);color:var(--fuel-muted);padding:6px 14px;border-radius:99px;font-size:.82rem">#DầuKhí</span>
+      <span style="background:var(--fuel-panel);border:1px solid var(--fuel-border);color:var(--fuel-muted);padding:6px 14px;border-radius:99px;font-size:.82rem">#ĐàNẵng</span>
+    </div>
+  </div>
+</div>
+
+<!-- Footer inline -->
+<div style="text-align:center;padding:32px 0;border-top:1px solid var(--fuel-border);color:var(--fuel-muted);font-size:.82rem">
+  © 2026 FuelDN · <a href="contact.html" style="color:var(--fuel-gold);text-decoration:none">Liên Hệ</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

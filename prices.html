@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Giá Xăng Hôm Nay – FuelDN</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+  <link href="css/styles.css" rel="stylesheet"/>
+  <style>
+    .price-hero { padding: 120px 0 60px; background: var(--fuel-black); }
+    .fuel-type-badge {
+      display: inline-block;
+      font-size: .7rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+    .type-gasoline { background: rgba(240,180,41,.15); color: var(--fuel-gold); }
+    .type-diesel { background: rgba(26,232,122,.15); color: var(--fuel-green); }
+    .type-kerosene { background: rgba(100,150,255,.15); color: #6496ff; }
+    .type-mazut { background: rgba(200,100,50,.15); color: #c86432; }
+    .price-trend {
+      font-size: .8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .trend-up { color: var(--fuel-red); }
+    .trend-down { color: var(--fuel-green); }
+    .trend-flat { color: var(--fuel-muted); }
+  </style>
+</head>
+<body>
+
+<nav class="fn-nav">
+  <div class="container-fluid px-4 d-flex align-items-center justify-content-between">
+    <a class="fn-logo" href="index.html">Fuel<span>DN</span></a>
+    <div class="fn-nav-links d-none d-md-flex">
+      <a class="nav-btn" href="index.html">Trang Chủ</a>
+      <a class="nav-btn active" href="prices.html">Giá Xăng</a>
+      <a class="nav-btn" href="explore.html">Khám Phá</a>
+      <a class="nav-btn" href="news.html">Tin Tức</a>
+      <a class="nav-btn" href="stations.html">Vị Trí</a>
+      <a class="nav-btn" href="contact.html">Liên Hệ</a>
+    </div>
+    <a class="btn-fuel d-none d-md-inline-flex" href="login.html"><i class="bi bi-person-fill"></i> Đăng Nhập</a>
+    <button class="d-md-none btn p-0 border-0" style="color:var(--fuel-gold);font-size:1.5rem" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu"><i class="bi bi-list"></i></button>
+  </div>
+</nav>
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="mobileMenu" style="background:var(--fuel-dark);border-left:1px solid var(--fuel-border)">
+  <div class="offcanvas-header" style="border-bottom:1px solid var(--fuel-border)">
+    <span class="fn-logo">Fuel<span>DN</span></span>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body d-flex flex-column gap-2 pt-4">
+    <a class="nav-btn text-start w-100" href="index.html">Trang Chủ</a>
+    <a class="nav-btn text-start w-100" href="prices.html">Giá Xăng</a>
+    <a class="nav-btn text-start w-100" href="explore.html">Khám Phá</a>
+    <a class="nav-btn text-start w-100" href="news.html">Tin Tức</a>
+    <a class="nav-btn text-start w-100" href="stations.html">Vị Trí</a>
+    <a class="nav-btn text-start w-100" href="contact.html">Liên Hệ</a>
+    <a class="btn-fuel mt-4" href="login.html"><i class="bi bi-person-fill"></i> Đăng Nhập</a>
+  </div>
+</div>
+
+<div class="price-hero">
+  <div class="container">
+    <div class="section-label">Cập Nhật Theo Thời Gian Thực</div>
+    <h1 class="section-title">GIÁ XĂNG DẦU<br><span style="color:var(--fuel-gold)">HÔM NAY</span></h1>
+    <p class="section-sub mt-3">Bảng giá chính thức áp dụng trên toàn địa bàn Đà Nẵng. Dữ liệu được trích xuất trực tiếp từ máy chủ nội bộ.</p>
+    <div class="d-flex align-items-center gap-3 mt-3 flex-wrap">
+      <span class="api-status" id="apiStatus">
+        <i class="bi bi-arrow-repeat"></i> Đang cập nhật...
+      </span>
+      <small style="color:var(--fuel-green);font-size:.82rem;font-weight:600">
+        <i class="bi bi-circle-fill" style="font-size:.5rem;animation:pulse 1.6s infinite"></i>
+        Nguồn: <span id="dataSource">--</span>
+      </small>
+      <small style="color:var(--fuel-muted);font-size:.82rem">
+        Cập nhật: <span id="lastUpdateTime">--</span>
+      </small>
+    </div>
+  </div>
+</div>
+
+<div class="container pb-5">
+  <div class="d-flex gap-2 mb-4 flex-wrap">
+    <button class="btn-fuel filter-btn" style="padding:8px 18px;font-size:.8rem" onclick="filterPrices('all')">Tất Cả</button>
+    <button class="btn-fuel-ghost filter-btn" style="padding:8px 18px;font-size:.8rem" onclick="filterPrices('gasoline')">Xăng</button>
+    <button class="btn-fuel-ghost filter-btn" style="padding:8px 18px;font-size:.8rem" onclick="filterPrices('diesel')">Dầu Diesel</button>
+  </div>
+
+  <div class="price-table-wrap mb-4">
+    <table class="table price-table mb-0">
+      <thead>
+        <tr>
+          <th>Loại Nhiên Liệu</th>
+          <th>Giá Bán Lẻ</th>
+          <th>Thay Đổi</th>
+          <th>Xu Hướng</th>
+          <th>Nguồn</th>
+        </tr>
+      </thead>
+      <tbody id="priceTableBody">
+        <tr>
+          <td colspan="5" style="text-align: center; padding: 20px;">Đang tải dữ liệu từ máy chủ...</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-12">
+      <div class="fn-card">
+        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-3">
+          <div>
+            <div class="section-label mb-1">Biểu Đồ Lịch Sử</div>
+            <div style="font-size:1.1rem;font-weight:600;color:var(--fuel-white)">Xu Hướng Giá Xăng 6 Tháng Gần Nhất</div>
+          </div>
+          <div class="d-flex gap-2">
+            <button class="btn-fuel active-chart-btn" id="btn-ron95" onclick="switchChart('ron95')" style="padding:7px 16px;font-size:.78rem">RON 95</button>
+            <button class="btn-fuel-ghost" id="btn-e5" onclick="switchChart('e5')" style="padding:7px 16px;font-size:.78rem">E5 RON 92</button>
+            <button class="btn-fuel-ghost" id="btn-diesel" onclick="switchChart('diesel')" style="padding:7px 16px;font-size:.78rem">Diesel</button>
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas id="priceChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fn-card mt-4" style="background:rgba(240,180,41,.06);border-color:rgba(240,180,41,.2)">
+    <div class="d-flex gap-3 align-items-start">
+      <i class="bi bi-info-circle-fill" style="color:var(--fuel-gold);font-size:1.2rem;margin-top:2px;flex-shrink:0"></i>
+      <p style="font-size:.88rem;color:var(--fuel-muted);margin:0;line-height:1.65">
+        Giá xăng dầu được thu thập thông qua API tự động. Đơn vị tính: VNĐ/lít. Giá có thể chênh lệch nhẹ theo từng thời điểm cập nhật tại trạm.
+      </p>
+    </div>
+  </div>
+</div>
+
+<div style="text-align:center;padding:32px 0;border-top:1px solid var(--fuel-border);color:var(--fuel-muted);font-size:.82rem">
+  © 2026 FuelDN · <a href="contact.html" style="color:var(--fuel-gold);text-decoration:none">Liên Hệ</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+  // Biến lưu trữ cho biểu đồ ảo
+  let priceChart = null;
+  let currentChartType = 'ron95';
+  let historyDataStorage = [];
+
+  // ═══════════════════════════════════════════
+  // API FETCH CHÍNH TỪ LOCALHOST
+  // ═══════════════════════════════════════════
+  async function fetchLocalPrices() {
+    const statusEl = document.getElementById('apiStatus');
+    if (statusEl) statusEl.className = 'api-status loading';
+
+    try {
+      // Gọi API tương tự như trong file app.js
+      const response = await fetch('http://localhost:3000/api/fuel-prices/comeco');
+      
+      if (!response.ok) throw new Error('Không thể kết nối đến máy chủ API');
+      
+      const apiResult = await response.json();
+
+      // Cập nhật thông tin Header (Ngày và Nguồn)
+      document.getElementById('lastUpdateTime').textContent = apiResult.meta.priceDateDisplay;
+      document.getElementById('dataSource').textContent = apiResult.meta.source;
+
+      // Cập nhật dữ liệu vào Bảng
+      updatePriceTable(apiResult.data, apiResult.meta.source);
+
+      // Báo trạng thái thành công
+      if (statusEl) {
+        statusEl.className = 'api-status success';
+        statusEl.innerHTML = '<i class="bi bi-check-circle"></i> Đã kết nối API Thành Công';
+      }
+
+      // Khởi tạo biểu đồ ảo (vì API hiện chưa có lịch sử giá)
+      initChart();
+
+    } catch (error) {
+      console.error('Lỗi khi tải dữ liệu API:', error);
+      
+      // Báo lỗi trên giao diện
+      if (statusEl) {
+        statusEl.className = 'api-status error';
+        statusEl.innerHTML = '<i class="bi bi-exclamation-circle"></i> Mất kết nối máy chủ (Localhost)';
+      }
+
+      const tbody = document.getElementById('priceTableBody');
+      if (tbody) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color: var(--fuel-red); padding: 20px;">Lỗi: ${error.message}. Vui lòng kiểm tra lại localhost:3000</td></tr>`;
+      }
+    }
+  }
+
+  // ═══════════════════════════════════════════
+  // UI: CẬP NHẬT BẢNG
+  // ═══════════════════════════════════════════
+  function updatePriceTable(fuelList, sourceName) {
+    const tbody = document.getElementById('priceTableBody');
+    if (!tbody) return;
+
+    let html = '';
+
+    fuelList.forEach(sanPham => {
+      // 1. Phân loại để gắn CSS Badge cho đẹp
+      let typeStr = 'other';
+      let badgeClass = 'type-mazut';
+      let badgeText = 'Khác';
+
+      const tenThuong = sanPham.name.toLowerCase();
+      if (tenThuong.includes('xăng') || tenThuong.includes('ron') || tenThuong.includes('e5')) {
+        typeStr = 'gasoline'; badgeClass = 'type-gasoline'; badgeText = 'Xăng';
+      } else if (tenThuong.includes('do') || tenThuong.includes('diesel')) {
+        typeStr = 'diesel'; badgeClass = 'type-diesel'; badgeText = 'Dầu';
+      } else if (tenThuong.includes('hỏa') || tenThuong.includes('ko')) {
+        typeStr = 'kerosene'; badgeClass = 'type-kerosene'; badgeText = 'Hỏa';
+      }
+
+      // 2. Format giá tiền (Ví dụ: 24.070)
+      const giaDaFormat = sanPham.price.toLocaleString('vi-VN');
+
+      // 3. Render HTML
+      html += `
+        <tr class="price-row" data-type="${typeStr}">
+          <td>
+            <span class="fuel-type-badge ${badgeClass}">${badgeText}</span>
+            <div style="font-weight:600;color:var(--fuel-white)">${sanPham.name}</div>
+          </td>
+          <td><span class="price-val">${giaDaFormat}</span><span style="color:var(--fuel-muted);font-size:.78rem"> đ/lít</span></td>
+          
+          <td><span class="ticker-badge badge-flat"><i class="bi bi-dash"></i> -- đ</span></td>
+          <td>
+            <span class="price-trend trend-flat">
+              <i class="bi bi-dash"></i> Đang cập nhật
+            </span>
+          </td>
+
+          <td style="color:var(--fuel-muted)">${sourceName}</td>
+        </tr>
+      `;
+    });
+
+    tbody.innerHTML = html;
+  }
+
+  // Lọc dữ liệu trên bảng
+  function filterPrices(type) {
+    const rows = document.querySelectorAll('.price-row');
+    rows.forEach(row => {
+      if (type === 'all' || row.dataset.type === type) {
+        row.style.display = '';
+      } else {
+        row.style.display = 'none';
+      }
+    });
+
+    // Cập nhật lại màu nút bấm
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.classList.remove('btn-fuel');
+      btn.classList.add('btn-fuel-ghost');
+    });
+    event.target.classList.remove('btn-fuel-ghost');
+    event.target.classList.add('btn-fuel');
+  }
+
+  // ═══════════════════════════════════════════
+  // CHART FUNCTIONS (Tạo dữ liệu ảo vì API hiện chưa hỗ trợ)
+  // ═══════════════════════════════════════════
+  function generateHistoryData() {
+    const data = [];
+    const now = new Date();
+    let basePrice = 24000;
+
+    for (let i = 180; i >= 0; i--) {
+      const date = new Date(now);
+      date.setDate(date.getDate() - i);
+      basePrice += (Math.random() - 0.48) * 300;
+      basePrice = Math.max(20000, Math.min(26000, basePrice));
+
+      data.push({
+        date: date.toISOString().split('T')[0],
+        price: Math.round(basePrice)
+      });
+    }
+    return data;
+  }
+
+  function initChart() {
+    const canvas = document.getElementById('priceChart');
+    if (!canvas || priceChart) return; // Nếu có chart rồi thì không tạo lại
+
+    historyDataStorage = generateHistoryData();
+
+    const labels = historyDataStorage.map(d => {
+      const date = new Date(d.date);
+      return `${date.getDate()}/${date.getMonth() + 1}`;
+    });
+
+    const colors = { ron95: { border: '#f0b429', bg: 'rgba(240, 180, 41, 0.2)' } };
+
+    const ctx = canvas.getContext('2d');
+    const gradient = ctx.createLinearGradient(0, 0, 0, 300);
+    gradient.addColorStop(0, 'rgba(240, 180, 41, 0.3)');
+    gradient.addColorStop(1, 'rgba(240, 180, 41, 0)');
+
+    priceChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: 'Giá Xăng RON 95 (VNĐ/lít)',
+          data: historyDataStorage.map(d => d.price),
+          borderColor: colors.ron95.border,
+          backgroundColor: gradient,
+          borderWidth: 2,
+          fill: true,
+          tension: 0.4,
+          pointRadius: 0,
+          pointHoverRadius: 6,
+          pointHoverBackgroundColor: colors.ron95.border,
+          pointHoverBorderColor: '#fff'
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { intersect: false, mode: 'index' },
+        plugins: {
+          legend: { display: true, labels: { color: '#7a7a96', font: { family: 'DM Sans', size: 12 } } },
+          tooltip: {
+            backgroundColor: '#16161f', titleColor: '#e8e8f0', bodyColor: '#f0b429',
+            borderColor: '#2a2a38', borderWidth: 1, padding: 12, displayColors: false,
+            callbacks: { label: (item) => `Giá: ${item.raw.toLocaleString('vi-VN')} VNĐ/lít` }
+          }
+        },
+        scales: {
+          x: { grid: { color: 'rgba(42, 42, 56, 0.3)', drawBorder: false }, ticks: { color: '#7a7a96', maxTicksLimit: 10 } },
+          y: { grid: { color: 'rgba(42, 42, 56, 0.3)', drawBorder: false }, ticks: { color: '#7a7a96', callback: (value) => value.toLocaleString('vi-VN') + 'đ' } }
+        }
+      }
+    });
+  }
+
+  function switchChart(type) {
+    currentChartType = type;
+    const colors = {
+      ron95: { border: '#f0b429', bg: 'rgba(240, 180, 41, 0.2)' },
+      e5: { border: '#1ae87a', bg: 'rgba(26, 232, 122, 0.2)' },
+      diesel: { border: '#6496ff', bg: 'rgba(100, 150, 255, 0.2)' }
+    };
+    const labels = { ron95: 'Xăng RON 95', e5: 'E5 RON 92', diesel: 'Dầu Diesel' };
+
+    if (priceChart) {
+      priceChart.data.datasets[0].borderColor = colors[type].border;
+      priceChart.data.datasets[0].backgroundColor = colors[type].bg;
+      priceChart.data.datasets[0].label = `Giá ${labels[type]} (VNĐ/lít)`;
+      priceChart.data.datasets[0].pointHoverBackgroundColor = colors[type].border;
+
+      // Fake khoảng giá cách biệt
+      const offset = type === 'e5' ? -1500 : type === 'diesel' ? -3500 : 0;
+      priceChart.data.datasets[0].data = historyDataStorage.map(d => d.price + offset);
+
+      priceChart.update();
+    }
+
+    // Cập nhật CSS Nút
+    ['ron95', 'e5', 'diesel'].forEach(t => {
+      const btn = document.getElementById('btn-' + t);
+      if (btn) btn.className = (t === type) ? 'btn-fuel active-chart-btn' : 'btn-fuel-ghost';
+    });
+  }
+
+  // ═══════════════════════════════════════════
+  // KÍCH HOẠT KHI TẢI TRANG
+  // ═══════════════════════════════════════════
+  document.addEventListener('DOMContentLoaded', fetchLocalPrices);
+  setInterval(fetchLocalPrices, 300000);
+  
+</script>
+</body>
+</html>

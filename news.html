@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tin Tức – FuelDN</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+  <link href="css/styles.css" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="fn-nav">
+  <div class="container-fluid px-4 d-flex align-items-center justify-content-between">
+    <a class="fn-logo" href="index.html">Fuel<span>DN</span></a>
+    <div class="fn-nav-links d-none d-md-flex">
+      <a class="nav-btn" href="index.html">Trang Chủ</a>
+      <a class="nav-btn" href="prices.html">Giá Xăng</a>
+      <a class="nav-btn" href="explore.html">Khám Phá</a>
+      <a class="nav-btn active" href="news.html">Tin Tức</a>
+      <a class="nav-btn" href="stations.html">Vị Trí</a>
+      <a class="nav-btn" href="contact.html">Liên Hệ</a>
+    </div>
+    <a class="btn-fuel d-none d-md-inline-flex" href="login.html"><i class="bi bi-person-fill"></i> Đăng Nhập</a>
+    <button class="d-md-none btn p-0 border-0" style="color:var(--fuel-gold);font-size:1.5rem" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu"><i class="bi bi-list"></i></button>
+  </div>
+</nav>
+
+<!-- mobile offcanvas -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="mobileMenu" style="background:var(--fuel-dark);border-left:1px solid var(--fuel-border)">
+  <div class="offcanvas-header" style="border-bottom:1px solid var(--fuel-border)">
+    <span class="fn-logo">Fuel<span>DN</span></span>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body d-flex flex-column gap-2 pt-4">
+    <a class="nav-btn text-start w-100" href="index.html">Trang Chủ</a>
+    <a class="nav-btn text-start w-100" href="prices.html">Giá Xăng</a>
+    <a class="nav-btn text-start w-100" href="explore.html">Khám Phá</a>
+    <a class="nav-btn text-start w-100" href="news.html">Tin Tức</a>
+    <a class="nav-btn text-start w-100" href="stations.html">Vị Trí</a>
+    <a class="nav-btn text-start w-100" href="contact.html">Liên Hệ</a>
+    <a class="btn-fuel mt-4" href="login.html"><i class="bi bi-person-fill"></i> Đăng Nhập</a>
+  </div>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="container">
+    <div class="section-label">Cập Nhật Mới Nhất</div>
+    <h1 class="section-title">TIN TỨC<br><span style="color:var(--fuel-gold)">NHIÊN LIỆU</span></h1>
+    <p class="section-sub mt-3">Tổng hợp tin tức xăng dầu trong nước và quốc tế. Cập nhật bắt kịp xu hướng để không bao giờ bị bất ngờ về giá.</p>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container pb-5">
+  <!-- Featured -->
+  <div class="fn-card mb-5" style="padding:0;overflow:hidden">
+    <div class="row g-0 align-items-center">
+      <div class="col-lg-5">
+        <div style="height:280px;background:linear-gradient(135deg,#1a1a0e,#2e2400);display:flex;align-items:center;justify-content:center;font-size:5rem;color:rgba(240,180,41,.25)"><i class="bi bi-newspaper"></i></div>
+      </div>
+      <div class="col-lg-7 p-4">
+        <span class="ticker-badge badge-up mb-3 d-inline-block">Nổi Bật</span>
+        <h2 style="font-size:1.3rem;font-weight:700;color:var(--fuel-white);line-height:1.4;margin-bottom:12px">Giá xăng tăng 210 đồng/lít trong kỳ điều chỉnh ngày 14/05 – Người tiêu dùng phản ứng ra sao?</h2>
+        <p style="font-size:.9rem;color:var(--fuel-muted);line-height:1.7;margin-bottom:20px">Sau kỳ điều hành ngày 14/05/2026, giá xăng RON 95-III tăng nhẹ 210 đồng/lít, trong khi E5 RON 92 giảm 155 đồng. Liên Bộ Tài chính – Công Thương quyết định chi mạnh Quỹ Bình ổn để hạn chế tác động đến người tiêu dùng.</p>
+        <div class="d-flex align-items-center gap-3">
+          <small style="color:var(--fuel-muted);font-size:.8rem"><i class="bi bi-calendar3 me-1"></i> 14/05/2026</small>
+          <small style="color:var(--fuel-muted);font-size:.8rem"><i class="bi bi-clock me-1"></i> 5 phút đọc</small>
+          <button class="btn-fuel" style="padding:8px 18px;font-size:.82rem;margin-left:auto">Đọc Ngay <i class="bi bi-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- News grid -->
+  <div class="row g-4">
+    <div class="col-md-6 col-lg-4">
+      <div class="news-card">
+        <div class="news-img"><i class="bi bi-globe2"></i></div>
+        <div class="news-body">
+          <div class="news-cat">Quốc Tế</div>
+          <div class="news-headline">Dầu Brent giảm về 72 USD/thùng do lo ngại suy giảm nhu cầu toàn cầu</div>
+          <div class="d-flex gap-2 mt-2 align-items-center">
+            <div class="news-date"><i class="bi bi-calendar3 me-1"></i>13/05/2026</div>
+            <div class="news-date">· 3 phút đọc</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+      <div class="news-card">
+        <div class="news-img"><i class="bi bi-bank2"></i></div>
+        <div class="news-body">
+          <div class="news-cat">Chính Sách</div>
+          <div class="news-headline">Bộ Tài chính đề xuất điều chỉnh thuế nhập khẩu xăng dầu trong quý III/2026</div>
+          <div class="d-flex gap-2 mt-2 align-items-center">
+            <div class="news-date"><i class="bi bi-calendar3 me-1"></i>12/05/2026</div>
+            <div class="news-date">· 4 phút đọc</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+      <div class="news-card">
+        <div class="news-img"><i class="bi bi-ev-station-fill"></i></div>
+        <div class="news-body">
+          <div class="news-cat">Xe Điện</div>
+          <div class="news-headline">VinFast khai trương 15 trạm sạc nhanh mới tại Đà Nẵng, đặt mục tiêu 100 trạm trước 2027</div>
+          <div class="d-flex gap-2 mt-2 align-items-center">
+            <div class="news-date"><i class="bi bi-calendar3 me-1"></i>10/05/2026</div>
+            <div class="news-date">· 2 phút đọc</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+      <div class="news-card">
+        <div class="news-img"><i class="bi bi-clipboard-data-fill"></i></div>
+        <div class="news-body">
+          <div class="news-cat">Phân Tích</div>
+          <div class="news-headline">Quỹ Bình ổn xăng dầu còn bao nhiêu tiền và được dùng ra sao?</div>
+          <div class="d-flex gap-2 mt-2 align-items-center">
+            <div class="news-date"><i class="bi bi-calendar3 me-1"></i>09/05/2026</div>
+            <div class="news-date">· 6 phút đọc</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+      <div class="news-card">
+        <div class="news-img"><i class="bi bi-wind"></i></div>
+        <div class="news-body">
+          <div class="news-cat">Năng Lượng Xanh</div>
+          <div class="news-headline">Hydrogen – Nhiên liệu tương lai hay vẫn còn quá sớm cho Việt Nam?</div>
+          <div class="d-flex gap-2 mt-2 align-items-center">
+            <div class="news-date"><i class="bi bi-calendar3 me-1"></i>07/05/2026</div>
+            <div class="news-date">· 7 phút đọc</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+      <div class="news-card">
+        <div class="news-img"><i class="bi bi-truck-front-fill"></i></div>
+        <div class="news-body">
+          <div class="news-cat">Vận Tải</div>
+          <div class="news-headline">Hiệp hội vận tải Đà Nẵng kiến nghị hỗ trợ thuế khi xăng tăng giá</div>
+          <div class="d-flex gap-2 mt-2 align-items-center">
+            <div class="news-date"><i class="bi bi-calendar3 me-1"></i>05/05/2026</div>
+            <div class="news-date">· 3 phút đọc</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center mt-5">
+    <button class="btn-fuel-ghost"><i class="bi bi-arrow-clockwise"></i> Tải Thêm Bài Viết</button>
+  </div>
+</div>
+
+<!-- Footer inline -->
+<div style="text-align:center;padding:32px 0;border-top:1px solid var(--fuel-border);color:var(--fuel-muted);font-size:.82rem">
+  © 2026 FuelDN · <a href="contact.html" style="color:var(--fuel-gold);text-decoration:none">Liên Hệ</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
