@@ -163,8 +163,8 @@
     if (statusEl) statusEl.className = 'api-status loading';
 
     try {
-      // Gọi API tương tự như trong file app.js
-      const response = await fetch('http://localhost:3000/api/fuel-prices/comeco');
+      // Gọi API tương tự như trong file 
+      const response = await fetch('http://api-price-fuel.onrender.com/api/fuel-prices/comeco');
       
       if (!response.ok) throw new Error('Không thể kết nối đến máy chủ API');
       

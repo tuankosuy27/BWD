@@ -218,7 +218,7 @@
 
     try {
       // 1. Gọi API
-      const res = await fetch('http://localhost:3000/api/fuel-prices/comeco');
+      const res = await fetch('http://api-price-fuel.onrender.com/api/fuel-prices/comeco');
       if (!res.ok) throw new Error('Network response was not ok');
       const apiResult = await res.json();
 
@@ -262,7 +262,7 @@
       
       tickerContainer.innerHTML = `
         <div class="ticker-row" style="justify-content: center;">
-          <span style="color:var(--fuel-red);font-size:0.9rem;">Lỗi kết nối máy chủ Localhost:3000</span>
+          <span style="color:var(--fuel-red);font-size:0.9rem;">Lỗi kết nối máy chủ</span>
         </div>
       `;
     }
